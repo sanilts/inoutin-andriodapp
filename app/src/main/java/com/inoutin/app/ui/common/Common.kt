@@ -218,9 +218,12 @@ fun PhotoCard(title: String, sub: String?, photo: Photo?, rating: Rating? = null
     Column((if (fill) Modifier.fillMaxWidth() else Modifier.width(width)).clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick)) {
         PhotoBox(photo?.url, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(18.dp)), title)
         Spacer(Modifier.height(8.dp))
-        Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (!sub.isNullOrBlank()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        RatingRow(rating, small = true)
+        // padded so the card's rounded bottom corners never clip the text
+        Column(Modifier.padding(start = 6.dp, end = 6.dp, bottom = 8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (!sub.isNullOrBlank()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            RatingRow(rating, small = true)
+        }
     }
 }
 
