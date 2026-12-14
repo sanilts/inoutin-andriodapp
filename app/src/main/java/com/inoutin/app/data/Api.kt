@@ -58,7 +58,7 @@ class Api(private val session: Session) {
     }
 
     private suspend inline fun <reified T> get(path: String): T = json.decodeFromString(raw("GET", path))
-    private suspend inline fun <reified T> post(path: String, body: JsonObject? = null): T = json.decodeFromString(raw("POST", path, body))
+    private suspend inline fun <reified T> send(path: String, body: JsonObject? = null): T = json.decodeFromString(raw("POST", path, body))
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
     /* places */
@@ -76,13 +76,13 @@ class Api(private val session: Session) {
     /* reviews */
     suspend fun reviews(type: String, id: Int, page: Int, sort: String = "recent"): ReviewPage = get("/reviews?type=$type&id=$id&page=$page&sort=$sort")
     suspend fun saveReview(type: String, id: Int, rating: Int, visit: String, tripType: String, title: String, body: String, certify: Boolean): Message =
-        post("/reviews", buildJsonObject {
+        send("/reviews", buildJsonObject {
             put("type", type); put("id", id); put("rating", rating); put("visit", visit); put("trip_type", tripType)
             put("title", title); put("body", body); put("certify", certify)
         })
-    suspend fun deleteReview(id: Int): JsonObject = post("/reviews/$id/delete")
-    suspend fun helpful(id: Int): JsonObject = post("/reviews/$id/helpful")
-    suspend fun report(id: Int, reason: String, note: String): Message = post("/reviews/$id/report", buildJsonObject { put("reason", reason); put("note", note) })
+    suspend fun deleteReview(id: Int): JsonObject = send("/reviews/$id/delete")
+    suspend fun helpful(id: Int): JsonObject = send("/reviews/$id/helpful")
+    suspend fun report(id: Int, reason: String, note: String): Message = send("/reviews/$id/report", buildJsonObject { put("reason", reason); put("note", note) })
 
     /* trips */
     suspend fun buildTrip(destId: Int, days: Int, start: String?, who: String, vibes: List<String>, pace: String): String =
@@ -95,13 +95,13 @@ class Api(private val session: Session) {
     suspend fun editTrip(token: String, layout: List<List<String>>): String = raw("POST", "/trips/$token/edit", buildJsonObject {
         put("layout", JsonArray(layout.map { day -> JsonArray(day.map { JsonPrimitive(it) }) }))
     })
-    suspend fun saveTrip(token: String): SavedResult = post("/trips/$token/save")
-    suspend fun deleteTrip(token: String): JsonObject = post("/trips/$token/delete")
+    suspend fun saveTrip(token: String): SavedResult = send("/trips/$token/save")
+    suspend fun deleteTrip(token: String): JsonObject = send("/trips/$token/delete")
     suspend fun myTrips(): TripList = get("/me/trips")
     fun parseTrip(text: String): Trip = json.decodeFromString(text)
 
     suspend fun dayOut(lat: Double, lon: Double, label: String, slot: String, reach: Int, transport: String, who: String, vibes: List<String>, tz: String): DayOut =
-        post("/dayout", buildJsonObject {
+        send("/dayout", buildJsonObject {
             putJsonObject("origin") { put("lat", lat); put("lon", lon); put("label", label) }
             put("slot", slot); put("reach", reach); put("transport", transport); put("who", who); put("tz", tz)
             putJsonArray("vibe") { vibes.forEach { add(it) } }
@@ -113,22 +113,22 @@ class Api(private val session: Session) {
 
     /* account */
     suspend fun signin(email: String, password: String): AuthResult =
-        post<AuthResult>("/auth/signin", buildJsonObject { put("email", email); put("password", password); put("device", device()) }).also { session.save(it.token, it.user) }
+        send<AuthResult>("/auth/signin", buildJsonObject { put("email", email); put("password", password); put("device", device()) }).also { session.save(it.token, it.user) }
     suspend fun signup(name: String, email: String, password: String, adult: Boolean, terms: Boolean): AuthResult =
-        post<AuthResult>("/auth/signup", buildJsonObject {
+        send<AuthResult>("/auth/signup", buildJsonObject {
             put("name", name); put("email", email); put("password", password); put("adult", adult); put("terms", terms); put("device", device())
         }).also { session.save(it.token, it.user) }
-    suspend fun forgot(email: String): Message = post("/auth/forgot", buildJsonObject { put("email", email) })
+    suspend fun forgot(email: String): Message = send("/auth/forgot", buildJsonObject { put("email", email) })
     suspend fun signout() {
-        runCatching { post<JsonObject>("/auth/signout") }
+        runCatching { send<JsonObject>("/auth/signout") }
         session.clear()
     }
     suspend fun me(): Me = get<Me>("/me").also { session.saveUser(it.user) }
     suspend fun myReviews(): MyReviews = get("/me/reviews")
-    suspend fun setName(name: String): JsonObject = post("/me/name", buildJsonObject { put("name", name) })
-    suspend fun setPassword(current: String, new: String): Message = post("/me/password", buildJsonObject { put("password", current); put("new_password", new) })
-    suspend fun resend(): Message = post("/me/resend")
-    suspend fun deleteAccount(password: String): Message = post<Message>("/me/delete", buildJsonObject { put("password", password) }).also { session.clear() }
+    suspend fun setName(name: String): JsonObject = send("/me/name", buildJsonObject { put("name", name) })
+    suspend fun setPassword(current: String, new: String): Message = send("/me/password", buildJsonObject { put("password", current); put("new_password", new) })
+    suspend fun resend(): Message = send("/me/resend")
+    suspend fun deleteAccount(password: String): Message = send<Message>("/me/delete", buildJsonObject { put("password", password) }).also { session.clear() }
 
     private fun device() = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim().take(80)
 }
