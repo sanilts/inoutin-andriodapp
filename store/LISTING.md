@@ -7,7 +7,7 @@ Everything to paste into Google Play Console for the first release. Images are i
 | Field | Value |
 |---|---|
 | App name (max 30) | inoutin: Trip Planner |
-| Package name | com.inoutin.app (permanent once uploaded) |
+| Package name | com.inoutin.android (created in Play Console; com.inoutin.app was taken) |
 | Default language | English (United Kingdom) or English (United States) |
 | App or game | App |
 | Free or paid | Free |

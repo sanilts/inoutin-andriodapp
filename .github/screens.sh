@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Opens each screen of the debug app on the emulator and saves a screenshot (run by screens.yml)
 set -u
-PKG=com.inoutin.app.debug
+PKG=com.inoutin.android.debug
 API=https://inoutin.com/api/app/v1
 OUT=screens
 mkdir -p "$OUT"
