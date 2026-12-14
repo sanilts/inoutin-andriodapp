@@ -72,6 +72,12 @@ private val Dark = darkColorScheme(
     surfaceContainerLow = Color(0xFF12142D),
 )
 
+/** Soft brand gradient behind page headers, dark-mode aware */
+@Composable
+fun headerColors(): List<Color> = if (isSystemInDarkTheme())
+    listOf(Color(0xFF2B1433), Color(0xFF1B1A3F), Color(0xFF0E1024))
+else listOf(Color(0xFFFFE9F0), Color(0xFFF3ECFF), Color(0xFFFFFFFF))
+
 @Composable
 fun InoutinTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, typography = Type, content = content)

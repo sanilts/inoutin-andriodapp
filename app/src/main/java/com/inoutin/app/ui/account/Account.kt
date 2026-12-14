@@ -113,7 +113,7 @@ private fun SignIn(nav: NavHostController, then: String?) {
         if (then != null) nav.navigate(then) { popUpTo(Routes.ACCOUNT) { inclusive = true } }
     }
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding().verticalScroll(rememberScrollState())) {
-        Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFFFFE9F0), MaterialTheme.colorScheme.background))).padding(20.dp)) {
+        Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(com.inoutin.app.ui.theme.headerColors())).padding(20.dp)) {
             Column {
                 Spacer(Modifier.height(8.dp))
                 Text(if (tab == 0) "Welcome back" else "Join inoutin", style = MaterialTheme.typography.headlineLarge)
@@ -187,7 +187,7 @@ private fun Profile(nav: NavHostController) {
     var note by remember { mutableStateOf<String?>(null) }
     LoadContent(loader, Modifier.statusBarsPadding()) { me ->
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
-            Box(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Color(0xFFFFE9F0), Color(0xFFF3ECFF), Color(0xFFE6F0FF)))).padding(20.dp)) {
+            Box(Modifier.fillMaxWidth().background(Brush.linearGradient(com.inoutin.app.ui.theme.headerColors())).padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(68.dp).clip(CircleShape).background(Brush.linearGradient(listOf(Brand.Hibiscus, Color(0xFF7A2EA8)))), contentAlignment = Alignment.Center) {
                         Text(me.user.name.take(1).uppercase(), style = MaterialTheme.typography.headlineMedium, color = Color.White)

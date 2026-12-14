@@ -135,7 +135,7 @@ fun SearchScreen(nav: NavHostController, back: () -> Unit) {
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
         Row(Modifier.padding(start = 4.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-            OutlinedTextField(q, { q = it }, Modifier.weight(1f).focusRequester(focus), placeholder = { Text("Places, things to do, restaurants") },
+            OutlinedTextField(q, { q = it }, Modifier.weight(1f).focusRequester(focus), placeholder = { Text("Search places, sights, food") },
                 singleLine = true, shape = RoundedCornerShape(14.dp), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 leadingIcon = { Icon(Icons.Filled.Search, null) },
                 trailingIcon = { if (q.isNotEmpty()) IconButton(onClick = { q = "" }) { Icon(Icons.Filled.Clear, "Clear") } })

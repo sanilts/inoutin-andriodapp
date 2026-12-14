@@ -62,7 +62,7 @@ fun HomeScreen(nav: NavHostController) {
     val user by app.session.user.collectAsState(initial = null)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
-            Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFFFFE9F0), Color(0xFFF3ECFF), MaterialTheme.colorScheme.background)))
+            Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(com.inoutin.app.ui.theme.headerColors()))
                 .windowInsetsPadding(WindowInsets.statusBars).padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)) {
                 Column {
                     Icon(painterResource(R.drawable.logo_wordmark), contentDescription = "inoutin", tint = Color.Unspecified, modifier = Modifier.height(30.dp))
@@ -76,7 +76,7 @@ fun HomeScreen(nav: NavHostController) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(Modifier.width(10.dp))
-                            Text("Search places, things to do, restaurants", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                            Text("Search places, sights, restaurants", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                     Spacer(Modifier.height(14.dp))

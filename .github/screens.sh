@@ -7,6 +7,9 @@ OUT=screens
 mkdir -p "$OUT"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
+adb shell settings put global hide_error_dialogs 1
+sleep 25 # let the launcher settle after boot
+clear_dialogs() { adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1; }
 
 pick() { python3 -c "import json,sys
 try:
@@ -23,12 +26,13 @@ echo "dest=$DEST thing=$THING rest=$REST post=$POST" | tee "$OUT/ids.txt"
 shot() { # name route [wait]
   adb shell "am start -W -a android.intent.action.VIEW -d 'inoutin-debug://open/$2' $PKG" > /dev/null
   sleep "${3:-8}"
+  clear_dialogs; sleep 1
   adb exec-out screencap -p > "$OUT/$1.png"
 }
-scroll() { adb shell input swipe 540 1900 540 700 350; sleep 2; adb exec-out screencap -p > "$OUT/$1.png"; }
+scroll() { adb shell input swipe 540 1900 540 700 350; sleep 2; clear_dialogs; adb exec-out screencap -p > "$OUT/$1.png"; }
 
 adb shell am start -W -n "$PKG/com.inoutin.app.MainActivity" > /dev/null; sleep 10
-adb exec-out screencap -p > "$OUT/01-home.png"; scroll 02-home-scrolled
+clear_dialogs; adb exec-out screencap -p > "$OUT/01-home.png"; scroll 02-home-scrolled
 shot 03-explore explore
 shot 04-search search 4
 adb shell input text "goa"; sleep 5; adb exec-out screencap -p > "$OUT/05-search-goa.png"

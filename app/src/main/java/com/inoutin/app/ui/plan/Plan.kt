@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
@@ -169,9 +170,9 @@ fun PlanScreen(nav: NavHostController, destId: Int, destName: String) {
             }
             Label("How many days?")
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = { if (days > 1) days-- }) { Text("-") }
-                Text("$days ${if (days == 1) "day" else "days"}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp))
-                OutlinedButton(onClick = { if (days < 14) days++ }) { Text("+") }
+                androidx.compose.material3.OutlinedIconButton(onClick = { if (days > 1) days-- }, enabled = days > 1) { Icon(Icons.Filled.Remove, "Fewer days") }
+                Text("$days ${if (days == 1) "day" else "days"}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp))
+                androidx.compose.material3.OutlinedIconButton(onClick = { if (days < 14) days++ }, enabled = days < 14) { Icon(Icons.Filled.Add, "More days") }
             }
             Label("When do you start? (optional)")
             Row(verticalAlignment = Alignment.CenterVertically) {
