@@ -83,7 +83,6 @@ Data is encrypted in transit (HTTPS): **Yes**. Users can ask for their data to b
 | Personal info: Name | Yes | No | Optional (only with an account) | Account management, App functionality | The display name shown on reviews |
 | Personal info: Email address | Yes | No | Optional (only with an account) | Account management | Checked by an email verification service working for us |
 | Location: Approximate location | Yes | No | Optional | App functionality | Day out near me only; processed ephemerally, not stored |
-| Location: Precise location | Yes | No | Optional | App functionality | Day out near me only; processed ephemerally, not stored |
 | App activity: Other user-generated content | Yes | No | Optional | App functionality | Reviews and kept trip plans |
 | App activity: In-app search history | No | | | | Searches are not stored with the account |
 

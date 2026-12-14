@@ -4,7 +4,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Only for "Day out near me", asked for when the traveller taps "Use my location" -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <queries>
         <intent>

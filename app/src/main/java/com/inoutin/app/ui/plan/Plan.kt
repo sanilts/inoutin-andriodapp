@@ -505,7 +505,7 @@ fun DayOutScreen(nav: NavHostController, back: () -> Unit) {
             } else {
                 Button(enabled = !locating, onClick = {
                     val ok = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                    if (ok) locate() else permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                    if (ok) locate() else permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION))
                 }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Filled.MyLocation, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(if (locating) "Finding you..." else "Use my location")
                 }
