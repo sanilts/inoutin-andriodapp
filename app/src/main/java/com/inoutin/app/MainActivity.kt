@@ -1,5 +1,6 @@
 package com.inoutin.app
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -28,6 +29,8 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -62,11 +65,19 @@ import com.inoutin.app.ui.theme.InoutinTheme
 import com.inoutin.app.ui.trips.MyTripsScreen
 
 class MainActivity : ComponentActivity() {
+    private val link = mutableStateOf<Uri?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { InoutinTheme { AppRoot() } }
+        link.value = intent?.data
+        setContent { InoutinTheme { AppRoot(link.value) } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        link.value = intent.data
     }
 }
 
@@ -104,8 +115,15 @@ private val tabs = listOf(
 )
 
 @Composable
-fun AppRoot() {
+fun AppRoot(link: Uri? = null) {
     val nav = rememberNavController()
+    // debug builds: inoutin-debug://open/<route> jumps straight to a screen (used for automated screenshots)
+    LaunchedEffect(link) {
+        if (BuildConfig.DEBUG && link?.scheme == "inoutin-debug") {
+            val route = (link.path.orEmpty().trimStart('/') + (link.query?.let { "?$it" } ?: "")).ifBlank { Routes.HOME }
+            runCatching { nav.navigate(route) }
+        }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route?.substringBefore("?")?.substringBefore("/")
     val showBar = route in tabs.map { it.route }
