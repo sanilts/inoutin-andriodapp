@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sign-in key is not backed up or moved to a new phone: sign in again there -->
+<full-backup-content>
+    <exclude domain="file" path="datastore/session.preferences_pb"/>
+</full-backup-content>
